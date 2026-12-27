@@ -993,7 +993,11 @@ a:hover{color:#FF3B2F}
           </div>
         </sc-if>
         <sc-if value="{{ consultFormOpen }}" hint-placeholder-val="{{ true }}">
-        <form onSubmit="{{ submitConsult }}" style="display:flex;flex-direction:column;gap:20px">
+        <form action="https://formsubmit.co/info@worshiponair.org" method="POST" onSubmit="{{ submitConsult }}" style="display:flex;flex-direction:column;gap:20px">
+          <input type="hidden" name="_subject" value="[워십온에어] 쳐치플랜팅 컨설팅 신청">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://www.worshiponair.org/?sent=1#consulting">
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px 16px">
           <div style="display:flex;flex-direction:column;gap:8px">
             <label for="cf-name" style="font-size:14px;font-weight:600;color:#DADADA">이름<span style="color:#FF3B2F"> *</span></label>
@@ -1488,6 +1492,7 @@ class Component extends DCLogic {
   onHash = () => { this.setState({ ...this.readHash(), open: null }); window.scrollTo(0, 0); };
   onResize = () => this.setState({ mobile: window.innerWidth < 640 });
   componentDidMount() {
+    try { if (/[?&]sent=1/.test(location.search)) { this.setState({ consultStatus: 'sent' }); history.replaceState(null, '', location.pathname + '#consulting'); setTimeout(() => { const el = document.getElementById('consult-form'); if (el) el.scrollIntoView(); }, 500); } } catch (err) {}
     this.onDonateKey = (e) => { if (e.key === 'Escape' && (this.state.donateOpen || this.state.song)) this.setState({ donateOpen: false, song: null }); };
     SONGS.forEach(id => { try { fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id)).then(r => r.ok ? r.json() : null).then(d => { if (d && d.title) this.setState(s => ({ songTitles: { ...(s.songTitles || {}), [id]: d.title } })); }).catch(() => {}); } catch (err) {} });
     window.addEventListener('keydown', this.onDonateKey);
@@ -1658,17 +1663,10 @@ class Component extends DCLogic {
       consultBtn: this.state.consultStatus === 'sending' ? '보내는 중…' : '신청서 보내기',
       scrollToConsult: (e) => { if (e) e.preventDefault(); const el = document.getElementById('consult-form'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
       submitConsult: (e) => {
-        e.preventDefault();
         const f = e.target; const fd = new FormData(f);
-        if (fd.get('_honey')) return;
-        if (!fd.get('이름') || !fd.get('email') || !fd.get('나라') || !fd.get('컨설팅 종류') || !fd.get('신청하게 된 상황')) { this.setState({ consultStatus: 'invalid' }); return; }
-        const data = { _subject: '[워십온에어] 쳐치플랜팅 컨설팅 신청 - ' + (fd.get('이름') || ''), _template: 'table', _captcha: 'false' };
-        fd.forEach((v, k) => { if (k !== '_honey') data[k] = v; });
+        if (fd.get('_honey')) { e.preventDefault(); return; }
+        if (!fd.get('이름') || !fd.get('email') || !fd.get('나라') || !fd.get('컨설팅 종류') || !fd.get('신청하게 된 상황')) { e.preventDefault(); this.setState({ consultStatus: 'invalid' }); return; }
         this.setState({ consultStatus: 'sending' });
-        fetch('https://formsubmit.co/ajax/info@worshiponair.org', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(r => r.json().then(j => ({ ok: r.ok, j })))
-          .then(({ ok, j }) => { if (ok && (j.success === true || j.success === 'true')) { f.reset(); this.setState({ consultStatus: 'sent' }); } else { this.setState({ consultStatus: 'error' }); } })
-          .catch(() => this.setState({ consultStatus: 'error' }));
       },
       songs: SONGS.map((id, i) => ({ url: 'https://www.youtube.com/watch?v=' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg', title: (this.state.songTitles || {})[id] || ('워십온에어 찬양 ' + pad(i + 1)), play: (e) => { if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) return; if (e) e.preventDefault(); this.setState({ song: id }); } })),
       songOpen: !!this.state.song,
