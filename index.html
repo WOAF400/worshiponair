@@ -120,9 +120,18 @@ a:hover{color:#FF3B2F}
       <img src="{{ consultImg }}" alt="태블릿과 노트북을 함께 보며 계획을 세우는 두 사람의 손" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border:1px solid #262626">
       <div style="display:flex;flex-direction:column;gap:18px">
         <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:12px;letter-spacing:.12em;color:#FF3B2F">NEW · 새로운 사역 서비스</span>
-        <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.2">하이브리드 쳐치플랜팅<br>컨설팅</h2>
+        <h2 style="margin:0;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.2">쳐치플랜팅<br>컨설팅 서비스</h2>
         <p style="margin:0;font-size:18px;line-height:1.6;color:#EDEDED">워십온에어 컨설팅 서비스는 <span style="color:#FF3B2F">방향과 조언</span>을 드리는 곳입니다.</p>
-        <p style="margin:0;font-size:15px;line-height:1.7;color:#B5B5B5">새로운 방향과 비전으로 나아가려는 교회의 리뉴·리플랜팅, 그리고 나다운 쳐치플랜팅을 준비하는 분과 함께 고민합니다.</p>
+        <div style="display:flex;flex-direction:column;border-bottom:1px solid #333">
+          <a href="#consulting" onClick="{{ goStoryPlanting }}" style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid #333;text-decoration:none;color:#EDEDED" style-hover="color:#FF3B2F">
+            <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:11px;letter-spacing:.12em;color:#8A8A8A">나다운 쳐치플랜팅</span>
+            <span style="font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.3">교회 개척은 생명의 탄생입니다 →</span>
+          </a>
+          <a href="#consulting" onClick="{{ goStoryRenew }}" style="display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid #333;text-decoration:none;color:#EDEDED" style-hover="color:#FF3B2F">
+            <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:11px;letter-spacing:.12em;color:#8A8A8A">교회 리뉴 · 리플랜팅</span>
+            <span style="font-size:clamp(20px,2.2vw,26px);font-weight:700;line-height:1.3">탈피하는 교회 →</span>
+          </a>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="display:inline-flex;align-items:baseline;gap:8px;border:1px solid #3A3A3A;padding:8px 14px;font-size:14px;color:#DADADA"><b style="color:#FF3B2F;font-size:16px">D</b>어디로 가는가</span><span style="display:inline-flex;align-items:baseline;gap:8px;border:1px solid #3A3A3A;padding:8px 14px;font-size:14px;color:#DADADA"><b style="color:#FF3B2F;font-size:16px">O</b>무엇을 하는가</span><span style="display:inline-flex;align-items:baseline;gap:8px;border:1px solid #3A3A3A;padding:8px 14px;font-size:14px;color:#DADADA"><b style="color:#FF3B2F;font-size:16px">C</b>지속가능한 전략</span></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px">
           <a href="#consulting" style="background:#FF3B2F;color:#0A0A0A;text-decoration:none;padding:14px 26px;font-weight:700" style-hover="background:#EDEDED;color:#0A0A0A">컨설팅 알아보기 →</a>
@@ -811,6 +820,39 @@ a:hover{color:#FF3B2F}
       </div>
     </div>
   </section>
+  <section id="story-planting" style="border-top:1px solid #262626;scroll-margin-top:80px">
+    <div style="max-width:1280px;margin:0 auto;padding:56px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:12px;letter-spacing:.1em;color:#FF3B2F">STORY · 왜 교회 개척인가</span>
+        <h2 style="margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.3">교회 개척은<br>생명의 탄생입니다</h2>
+        <span style="font-size:15px;line-height:1.6;color:#8A8A8A">Organization이 아닌 Organism</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:1.85;color:#C9C9C9;grid-column:span 2;min-width:0;max-width:72ch">
+        <p style="margin:0">언제부터인가 교회 개척은 종종 환영받지 못하는 일이 된 듯합니다. 교회를 개척하겠다는 목사나 리더들은 “교회가 이렇게 많은데 왜 또?”라는 질문을 받곤 합니다.</p>
+        <p style="margin:0">왜 교회 개척은 환영받지 못할까요? 이 질문의 답은 교회를 무엇으로 보느냐에 따라 달라집니다. 교회를 <span style="color:#EDEDED">조직(Organization)</span>으로 보느냐, <span style="color:#EDEDED">생명(Organism)</span>으로 보느냐의 차이입니다.</p>
+        <p style="margin:0">우리 집에 아이가 아무리 많아도, 옆집에 아이가 태어나면 우리는 그 생명의 탄생을 축하하고 축복하며 그 생명이 어떻게 건강하게 자랄 수 있을지 함께 고민합니다. 그러나 교회를 조직으로 보면 새 교회는 또 하나의 경쟁 업체가 나타난 것이 되고, 경계의 대상이 됩니다. 교회 개척을 부정적으로 보는 시선에는 알게 모르게, 새 교회를 생명의 탄생이 아니라 경쟁 업체의 출현으로 보는 관점이 담겨 있습니다.</p>
+        <p style="margin:0">그렇다고 그런 시선을 비판하거나 부정만 할 수는 없습니다. 거기에는 이유가 있습니다. 많은 교회가 같은 방식, 같은 방향, 같은 대상으로 마치 찍어 내듯, 뚜렷한 목적 없이 혹은 본질에서 벗어난 방향으로 우후죽순 생겨났기 때문일 것입니다.</p>
+        <p style="margin:8px 0;padding:18px 22px;border-left:3px solid #FF3B2F;background:#141414;font-size:21px;font-weight:600;line-height:1.5;color:#EDEDED">그럼에도 교회는 계속 태어나야 합니다.</p>
+        <p style="margin:0">새로운 교회를 꿈꾸며 비전을 세워 가는 모든 쳐치플랜터에게 작은 밑거름이 되고 싶습니다.</p>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#EDEDED">나다운 교회의 비전, 나의 부르심에 맞는 목표를 세우고, 이를 위한 전략적 계획을 함께 수립해 나가는 것. 이것이 우리의 비전입니다.</p>
+      </div>
+    </div>
+  </section>
+  <section id="story-renew" style="border-top:1px solid #262626;scroll-margin-top:80px">
+    <div style="max-width:1280px;margin:0 auto;padding:56px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:12px;letter-spacing:.1em;color:#FF3B2F">STORY · 교회 리뉴 · 리플랜팅</span>
+        <h2 style="margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;line-height:1.3">탈피하는 교회</h2>
+        <span style="font-size:15px;line-height:1.6;color:#8A8A8A">랍스터가 우리에게 들려주는 이야기</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;font-size:16px;line-height:1.85;color:#C9C9C9;grid-column:span 2;min-width:0;max-width:72ch">
+        <p style="margin:0">랍스터는 이론적으로 영원히 살 수 있다고 합니다. 죽음은 세포의 노화로 찾아오는데, 랍스터의 세포는 늙지 않기 때문입니다.</p>
+        <p style="margin:0">그런데도 실제로 발견되는 랍스터의 수명은 100년 남짓입니다. 1,000년, 2,000년을 산 랍스터는 발견된 적이 없습니다. 이유는 껍질에 있습니다. 랍스터가 탈피에 실패하면, 안의 세포는 늙지 않아도 겉을 싼 껍질이 두꺼워지고 딱딱해져 결국 죽게 됩니다.</p>
+        <p style="margin:0">영원한 가치인 복음을 품은 교회도 마찬가지입니다. 복음의 본질을 감싸고 있는 전통이라는 껍데기가 두꺼워지고 딱딱해지면, 영원한 복음을 품고도 생명을 잃을 수 있습니다.</p>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#EDEDED">워십온에어의 교회 리뉴 · 리플랜팅 사역은 교회가 건강하게 탈피하도록 돕습니다.</p>
+      </div>
+    </div>
+  </section>
   <section style="border-top:1px solid #262626">
     <div style="max-width:1280px;margin:0 auto;padding:48px 28px;display:flex;flex-direction:column;gap:24px">
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -821,12 +863,13 @@ a:hover{color:#FF3B2F}
       <div style="display:flex;flex-direction:column;gap:14px;padding:32px 28px;background:#141414;border:1px solid #262626">
         <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:12px;letter-spacing:.14em;color:#FF3B2F">RENEW · REPLANT</span>
         <h3 style="margin:0;font-size:28px;font-weight:700;line-height:1.25;color:#EDEDED">교회 리뉴 · 리플랜팅</h3>
+        <span style="font-size:15px;color:#8A8A8A">탈피하는 교회</span>
         <p style="margin:0;font-size:16px;line-height:1.7;color:#C9C9C9">새로운 사역의 방향과 비전을 수립하고 새롭게 나아가기를 원하는 교회와 함께 고민하고, 방향을 제시하는 컨설팅입니다.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;padding:32px 28px;background:#141414;border:1px solid #262626">
         <span style="font-family:'JetBrains Mono','Pretendard Variable',Pretendard,monospace;font-size:12px;letter-spacing:.14em;color:#FF3B2F">NEW CHURCH PLANTING</span>
         <h3 style="margin:0;font-size:28px;font-weight:700;line-height:1.25;color:#EDEDED">나다운 쳐치플랜팅</h3>
-        <span style="font-size:15px;color:#8A8A8A">새로운 교회 플랜팅</span>
+        <span style="font-size:15px;color:#8A8A8A">새로운 교회 플랜팅 · 생명의 탄생</span>
         <div style="display:flex;flex-direction:column;gap:8px;margin:4px 0">
           <span style="font-size:17px;font-weight:600;line-height:1.45;color:#EDEDED;padding-left:14px;border-left:2px solid #FF3B2F">왜 교회를 개척해야 하는가</span>
           <span style="font-size:17px;font-weight:600;line-height:1.45;color:#EDEDED;padding-left:14px;border-left:2px solid #FF3B2F">교회는 어떤 모습이어야 하는가</span>
@@ -1350,6 +1393,7 @@ const HERO = [
   { img: 'photos/hero-worship.jpg', pos: 'center 70%', label: '워십온에어', href: '#partner', cta: '함께 쳐치플랜팅하기', title: '하이브리드 쳐치플랜팅', text: '워십온에어는 언제나 어디서나 누구나 그리스도를 따르는 믿음의 공동체를 세우고 성장시킬 수 있도록 돕는 쳐치플랜팅 플랫폼 사역입니다. AI와 디지털 미디어 등 다양한 기술로 쳐치플랜팅의 한계를 넘어, 창의적인 방법을 끊임없이 시도합니다.' },
   { img: WIX+'boa-study.jpg', label: '바이블온에어', title: '하이브리드 공동체 성경연구', text: '바이블온에어의 BOA 성경연구는 직접 성경 본문을 읽고 연구한 내용을 온라인과 오프라인 협업 도구로 서로 나누는 공동체 성경연구입니다. 일주일에 한 번 듣고 끝나는 성경공부가 아니라, 일주일 내내 함께 연구하고 나눕니다. 성경을 지식으로 습득하는 데 그치지 않고, 성경연구를 통해 공동체를 세워 갑니다.', href: '#bible', cta: '바이블 온에어 참여하기' },
   { img: WIX+'img-11.jpg', label: '하이브리드 쳐치플랜팅 연구소', title: '실시간 AI 설교번역기', text: '실시간으로 설교를 통역해 주는 AI 번역기입니다. 성경 구절은 번역본 그대로 인용하고, 언어별 신학 용어를 학습했습니다. 설교자가 말하는 톤으로 번역해 의미가 자연스럽게 전달됩니다. 한국어·영어·프랑스어를 인식해 한국어, 중국어(만다린·광둥어), 펀자브어, 페르시아어, 스페인어, 프랑스어로 번역합니다.', href: '#translator', cta: '데모 신청하기' },
+  { img: WIX+'consulting-desk.jpg', pos: 'center 40%', label: '워십온에어', title: '쳐치플랜팅 컨설팅 서비스', text: '교회 개척은 생명의 탄생입니다. 새로 태어나는 교회도, 탈피가 필요한 교회도 어디로 가는가(Direction), 무엇을 하는가(Object), 지속가능한 전략은 무엇인가(Cash), 이 세 가지 기본을 세우도록 방향과 조언을 드립니다.', href: '#consulting', cta: '컨설팅 알아보기' },
 ];
 const POSTS = [
   { cat: 'NEWS', catLabel: '소식', date: '2026', title: '2026 여름 아웃리치: 캐슬가 & 레벨스톡', text: '캐슬가와 레벨스톡(BC주) 여름 아웃리치 신청을 받고 있습니다.', img: WIX+'img-13.jpg', href: '#summer' },
@@ -1603,6 +1647,8 @@ class Component extends DCLogic {
       signSent: this.state.signSent, signOpen: !this.state.signSent, sendSign: () => this.setState({ signSent: true }),
       donateOpen: !!this.state.donateOpen,
       consultImg: WIX + 'consulting-desk.jpg', goConsultForm: (e) => { if (e) e.preventDefault(); location.hash = 'consulting'; setTimeout(() => { const el = document.getElementById('consult-form'); if (el) el.scrollIntoView(); }, 350); },
+      goStoryPlanting: (e) => { if (e) e.preventDefault(); location.hash = 'consulting'; setTimeout(() => { const el = document.getElementById('story-planting'); if (el) el.scrollIntoView(); }, 350); },
+      goStoryRenew: (e) => { if (e) e.preventDefault(); location.hash = 'consulting'; setTimeout(() => { const el = document.getElementById('story-renew'); if (el) el.scrollIntoView(); }, 350); },
       consultSent: this.state.consultStatus === 'sent', consultFormOpen: this.state.consultStatus !== 'sent', consultError: this.state.consultStatus === 'error', consultInvalid: this.state.consultStatus === 'invalid', consultSending: this.state.consultStatus === 'sending',
       consultBtn: this.state.consultStatus === 'sending' ? '보내는 중…' : '신청서 보내기',
       scrollToConsult: (e) => { if (e) e.preventDefault(); const el = document.getElementById('consult-form'); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
